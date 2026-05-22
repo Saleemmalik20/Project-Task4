@@ -1,0 +1,24 @@
+Write-up answering these questions:
+      – What is password hashing and why is storing plain text passwords dangerous?
+      – What is a session and how does Flask use it?
+      – What happens on your backend when a wrong password is entered?
+
+
+
+Password hashing is a technique used to protect user passwords before storing them in a database. 
+Instead of saving the actual password, the system converts it into a random character string using a hashing algorithm such as bcrypt.
+The original password cannot easily be recovered from the Database. 
+When a user logs in, the backend check the entered password again and compares it with the stored one. If both  match, the password is correct.
+
+
+A session is a way for a web application to remember information about a user between different requests.
+In Flask, sessions are commonly used after a successful login. When a user logs in:
+The backend verifies the username and password,Flask creates a session containing information such as the user ID or username.
+The session data is stored securely, usually in a signed cookie.
+On future requests, Flask reads the session to identify the logged-in user.
+
+
+When a wrong password is entered, the backend follows several steps to securely handle the failed login attempt:
+The user submits their username and password through the login form.
+The backend searches the database for the user account.
+If the account exists, the backend check the entered password using the same  algorithm used during registration.
